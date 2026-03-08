@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Catálogo de productos</h2>
+
+<a href="/products/create/">Crear producto</a>
+
+<br><br>
+
+{% if messages %}
+    {% for message in messages %}
+        <div>
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<a class="btn" href="/products/create/">Crear producto</a>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>Nombre</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Categoría</th>
+<th>Acciones</th>
+</tr>
+
+{% for producto in productos %}
+
+<tr>
+
+<td>{{ producto.nombre }}</td>
+
+<td>${{ producto.precio }}</td>
+
+<td>{{ producto.stock }}</td>
+
+<td>{{ producto.categoria }}</td>
+
+<td>
+
+<a class="btn" href="/products/edit/{{producto.id}}/">Editar</a>
+
+<a class="btn btn-danger"
+href="/products/delete/{{producto.id}}/"
+onclick="return confirm('¿Seguro que deseas eliminar este producto?')">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

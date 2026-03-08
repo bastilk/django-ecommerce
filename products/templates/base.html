@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ecommerce Django</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<h2 class="logo">Mi Ecommerce</h2>
+
+<ul class="menu">
+
+<li><a href="/">Inicio</a></li>
+
+<li><a href="/products/">Productos</a></li>
+
+<li><a href="/products/create/">Crear producto</a></li>
+
+<li><a href="/admin/">Admin</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+</body>
+
+</html>

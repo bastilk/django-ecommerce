@@ -1,0 +1,11 @@
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="nombre" placeholder="Nombre del producto" required>
+
+<input type="number" name="precio" placeholder="Precio" required>
+
+<button type="submit">Guardar</button>
+
+</form>
